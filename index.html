@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPI Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f5f3;
+    --surface: #ffffff;
+    --surface2: #f0f0ee;
+    --border: #e2e2df;
+    --border2: #d0d0cc;
+    --accent: #1a1a1a;
+    --accent-blue: #2563eb;
+    --green: #16a34a;
+    --red: #dc2626;
+    --yellow: #ca8a04;
+    --text: #111110;
+    --text2: #6b6b67;
+    --text3: #b0b0aa;
+    --radius: 8px;
+    --radius-sm: 5px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  #app { min-height: 100vh; }
+
+  /* LOGIN */
+  #login-page {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 24px;
+  }
+  .login-card {
+    width: 100%; max-width: 400px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 40px 36px;
+  }
+  .login-logo {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 32px; padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .login-logo-mark { width: 40px; height: 40px; flex-shrink: 0; display:flex; align-items:center; justify-content:center; }
+  .login-logo-text { font-size: 15px; font-weight: 600; letter-spacing: 0.02em; color: var(--text); }
+  .login-logo-sep { width: 1px; height: 18px; background: var(--border2); flex-shrink: 0; }
+  .login-logo-sub { font-size: 12px; color: var(--text2); font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.03em; }
+  .login-title { font-size: 22px; font-weight: 600; margin-bottom: 4px; letter-spacing: -0.02em; }
+  .login-sub { color: var(--text2); margin-bottom: 28px; font-size: 13px; }
+  .form-group { margin-bottom: 14px; }
+  .form-label { display: block; font-size: 12px; font-weight: 500; color: var(--text2); margin-bottom: 6px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .form-input {
+    width: 100%; padding: 9px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+    font-size: 14px;
+    transition: border-color .15s, box-shadow .15s;
+    outline: none; appearance: none;
+  }
+  .form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,26,26,.07); }
+  .form-input::placeholder { color: var(--text3); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 6px; padding: 9px 20px;
+    border-radius: var(--radius-sm);
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer; border: none;
+    transition: all .15s; letter-spacing: 0.01em;
+  }
+  .btn-primary { background: var(--accent); color: #fff; width: 100%; padding: 10px 20px; }
+  .btn-primary:hover { background: #333; }
+  .btn-success { background: transparent; color: var(--green); border: 1px solid var(--green); }
+  .btn-success:hover { background: #f0fdf4; }
+  .btn-danger { background: transparent; color: var(--red); border: 1px solid var(--red); }
+  .btn-danger:hover { background: #fef2f2; }
+  .btn-ghost { background: transparent; color: var(--text2); border: 1px solid var(--border2); }
+  .btn-ghost:hover { background: var(--surface2); color: var(--text); }
+  .btn-blue { background: transparent; color: var(--accent-blue); border: 1px solid var(--accent-blue); }
+  .btn-blue:hover { background: #eff6ff; }
+  .btn-sm { padding: 6px 12px; font-size: 12px; }
+  .demo-accounts { margin-top: 24px; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+  .demo-title { font-size: 11px; color: var(--text3); font-family: 'IBM Plex Mono', monospace; padding: 8px 12px; background: var(--surface2); border-bottom: 1px solid var(--border); letter-spacing: 0.05em; }
+  .demo-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background .1s; }
+  .demo-item:last-child { border-bottom: none; }
+  .demo-item:hover { background: var(--surface2); }
+  .demo-email { font-size: 12px; font-family: 'IBM Plex Mono', monospace; color: var(--text2); }
+  .badge { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 3px; letter-spacing: 0.04em; }
+  .badge-hr { background: #f5f3ff; color: #7c3aed; border: 1px solid #ddd6fe; }
+  .badge-manager { background: #eff6ff; color: var(--accent-blue); border: 1px solid #bfdbfe; }
+  .badge-employee { background: #f0fdf4; color: var(--green); border: 1px solid #bbf7d0; }
+  .badge-pending { background: #fefce8; color: var(--yellow); border: 1px solid #fde68a; }
+  .badge-approved { background: #f0fdf4; color: var(--green); border: 1px solid #bbf7d0; }
+  .badge-rejected { background: #fef2f2; color: var(--red); border: 1px solid #fecaca; }
+  .badge-draft { background: var(--surface2); color: var(--text2); border: 1px solid var(--border2); }
+  .error-msg { background: #fef2f2; border: 1px solid #fecaca; color: var(--red); padding: 9px 12px; border-radius: var(--radius-sm); font-size: 13px; margin-bottom: 14px; display: none; }
+
+  /* MAIN APP */
+  #main-app { display: none; flex-direction: column; min-height: 100vh; }
+  .navbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; height: 56px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100; flex-wrap: nowrap; gap: 16px;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .nav-brand-mark { width: 28px; height: 28px; flex-shrink: 0; display:flex; align-items:center; justify-content:center; }
+  .nav-brand-name { font-size: 14px; font-weight: 600; letter-spacing: 0.01em; }
+  .nav-divider { width: 1px; height: 16px; background: var(--border2); flex-shrink: 0; }
+  .nav-user { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .nav-user-info { text-align: right; }
+  .nav-user-name { font-size: 13px; font-weight: 500; }
+  .nav-user-role { font-size: 11px; color: var(--text2); font-family: 'IBM Plex Mono', monospace; }
+  .nav-avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #fff; flex-shrink: 0; }
+  .content { padding: 32px 24px; max-width: 1200px; margin: 0 auto; width: 100%; }
+  @media (max-width: 640px) { .content { padding: 20px 16px; } }
+  .page-header { margin-bottom: 24px; }
+  .page-header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .page-title { font-size: 20px; font-weight: 600; margin-bottom: 2px; letter-spacing: -0.01em; }
+  .page-sub { color: var(--text2); font-size: 13px; }
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+  @media (max-width: 640px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+  .stat-label { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; font-weight: 500; }
+  .stat-value { font-size: 26px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stat-value.accent { color: var(--accent); }
+  .stat-value.green { color: var(--green); }
+  .stat-value.yellow { color: var(--yellow); }
+  .stat-value.red { color: var(--red); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .card-header { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .card-title { font-size: 14px; font-weight: 600; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; padding: 10px 14px; font-size: 11px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: 0.07em; border-bottom: 1px solid var(--border); background: var(--surface2); white-space: nowrap; }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fafaf9; }
+
+  /* KPI TABLE SPECIFIC */
+  .kpi-form-table { width: 100%; border-collapse: collapse; min-width: 900px; }
+  .kpi-form-table th { padding: 8px 10px; font-size: 11px; white-space: nowrap; }
+  .kpi-form-table td { padding: 8px 10px; font-size: 12px; vertical-align: middle; }
+  .kpi-form-table tr:last-child td { border-bottom: 1px solid var(--border); }
+  .kpi-category-row td { background: #1a1a2e; color: #fff; font-weight: 600; font-size: 13px; }
+  .kpi-category-row td:first-child { border-radius: 0; }
+  .row-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--text3); text-align: center; width: 32px; }
+  .category-cell { font-weight: 600; color: var(--text); }
+  .kpi-input { width: 100%; padding: 5px 8px; border: 1px solid var(--border2); border-radius: 4px; font-family: 'IBM Plex Sans Thai', sans-serif; font-size: 12px; background: var(--surface); color: var(--text); outline: none; min-width: 120px; }
+  .kpi-input:focus { border-color: var(--accent); background: #fafaf9; }
+  .kpi-input[readonly] { background: var(--surface2); color: var(--text2); cursor: not-allowed; }
+  .num-input { width: 70px; text-align: center; font-family: 'IBM Plex Mono', monospace; }
+  .pct-input { width: 60px; text-align: center; font-family: 'IBM Plex Mono', monospace; }
+  .score-display { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; text-align: center; }
+  .score-self { color: var(--accent-blue); }
+  .score-mgr { color: var(--green); }
+  .score-avg { color: var(--accent); }
+  .auto-cell { background: #f0fdf4; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; text-align: center; color: var(--green); }
+  .total-row td { background: #1a1a2e; color: #fff; font-weight: 600; font-size: 12px; }
+  .section-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .section-header-line { flex: 1; height: 1px; background: var(--border); }
+  .section-header-label { font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.07em; white-space: nowrap; }
+
+  /* STEP FLOW */
+  .steps-banner { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 20px; }
+  .steps-title { font-size: 11px; color: var(--text3); font-family: 'IBM Plex Mono', monospace; margin-bottom: 10px; letter-spacing: 0.05em; }
+  .steps-list { font-size: 12px; color: var(--text2); line-height: 1.8; }
+  .steps-list .step-item { display: flex; gap: 8px; }
+  .step-num { font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: var(--accent); min-width: 20px; }
+  .step-active { color: var(--accent-blue); font-weight: 500; }
+  .step-done { color: var(--green); }
+
+  /* INFO BAR */
+  .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  @media (max-width: 640px) { .info-grid { grid-template-columns: 1fr; } }
+  .info-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; }
+  .info-label { font-size: 11px; color: var(--text2); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .info-val { font-size: 14px; font-weight: 600; }
+
+  /* MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity .2s; padding: 16px; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; transform: scale(.97) translateY(6px); transition: transform .2s; }
+  .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+  .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .modal-title { font-size: 16px; font-weight: 600; }
+  .modal-close { width: 28px; height: 28px; border-radius: var(--radius-sm); background: var(--surface2); border: 1px solid var(--border); color: var(--text2); font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .1s; flex-shrink: 0; }
+  .modal-close:hover { color: var(--text); background: var(--border); }
+  .modal-footer { display: flex; gap: 8px; justify-content: flex-end; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  textarea.form-input { min-height: 80px; resize: vertical; }
+  .reject-note { background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 16px; }
+  .reject-note-label { font-size: 11px; color: var(--red); font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .reject-note-text { font-size: 13px; color: var(--text2); }
+  .status-banner { border-radius: var(--radius); padding: 14px 16px; margin-bottom: 20px; border: 1px solid; display: flex; align-items: flex-start; gap: 12px; }
+  .status-banner.submitted { background: #fefce8; border-color: #fde68a; }
+  .status-banner.approved  { background: #f0fdf4; border-color: #bbf7d0; }
+  .status-banner.rejected  { background: #fef2f2; border-color: #fecaca; }
+  .status-banner.draft     { background: var(--surface2); border-color: var(--border2); }
+  .status-icon { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+  .status-banner.submitted .status-icon { background: var(--yellow); }
+  .status-banner.approved  .status-icon { background: var(--green); }
+  .status-banner.rejected  .status-icon { background: var(--red); }
+  .status-banner.draft     .status-icon { background: var(--border2); }
+  .status-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .status-desc { font-size: 12px; color: var(--text2); }
+  .empty { text-align: center; padding: 48px 20px; color: var(--text2); font-size: 13px; }
+  .empty-line { width: 24px; height: 2px; background: var(--border2); margin: 0 auto 12px; }
+  .action-group { display: flex; gap: 6px; flex-wrap: nowrap; }
+  .toast { position: fixed; bottom: 20px; right: 20px; z-index: 9999; background: var(--text); color: #fff; border-radius: var(--radius-sm); padding: 10px 16px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.15); transform: translateY(10px); opacity: 0; transition: all .2s; display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 40px); }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.error { background: var(--red); }
+  .period-select { background: var(--surface); border: 1px solid var(--border2); color: var(--text); border-radius: var(--radius-sm); padding: 7px 10px; font-family: 'IBM Plex Sans Thai', sans-serif; font-size: 12px; cursor: pointer; outline: none; flex-shrink: 0; }
+  .period-select:focus { border-color: var(--accent); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .animate-in { animation: fadeUp .25s ease forwards; }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+  .tab-bar { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 20px; overflow-x: auto; }
+  .tab-btn { padding: 8px 16px; font-size: 13px; font-weight: 500; cursor: pointer; border: none; background: none; color: var(--text2); border-bottom: 2px solid transparent; transition: all .15s; white-space: nowrap; font-family: 'IBM Plex Sans Thai', sans-serif; }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-btn:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- LOGIN -->
+<div id="login-page">
+  <div class="login-card animate-in">
+    <div class="login-logo">
+      <div class="login-logo-mark"><img src="data:image/png;base64," style="width:40px;height:40px;object-fit:contain" alt="logo"></div>
+      <span class="login-logo-text">KPI Tracker</span>
+      <div class="login-logo-sep"></div>
+      <span class="login-logo-sub">Performance Management</span>
+    </div>
+    <div class="login-title">เข้าสู่ระบบ</div>
+    <div class="login-sub">กรอกอีเมลและรหัสผ่านเพื่อเข้าใช้งาน</div>
+    <div id="login-error" class="error-msg">อีเมลหรือรหัสผ่านไม่ถูกต้อง</div>
+    <div class="form-group">
+      <label class="form-label">อีเมล</label>
+      <input type="email" id="email-input" class="form-input" placeholder="yourname@company.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">รหัสผ่าน</label>
+      <input type="password" id="pass-input" class="form-input" placeholder="••••••••">
+    </div>
+    <button class="btn btn-primary" onclick="doLogin()">เข้าสู่ระบบ</button>
+    <div class="demo-accounts">
+      <div class="demo-title">// DEMO — คลิกเพื่อใส่ข้อมูล</div>
+      <div class="demo-item" onclick="fillDemo('hr@company.co.th','1234')">
+        <span class="demo-email">hr@company.co.th</span>
+        <span class="badge badge-hr">HR</span>
+      </div>
+      <div class="demo-item" onclick="fillDemo('manager@sales.co.th','1234')">
+        <span class="demo-email">manager@sales.co.th</span>
+        <span class="badge badge-manager">ผู้บริหารแผนก</span>
+      </div>
+      <div class="demo-item" onclick="fillDemo('emp1@sales.co.th','1234')">
+        <span class="demo-email">emp1@sales.co.th</span>
+        <span class="badge badge-employee">พนักงาน</span>
+      </div>
+      <div class="demo-item" onclick="fillDemo('emp2@sales.co.th','1234')">
+        <span class="demo-email">emp2@sales.co.th</span>
+        <span class="badge badge-employee">พนักงาน</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="main-app">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="nav-brand-mark"><img src="data:image/png;base64," style="width:28px;height:28px;object-fit:contain" alt="logo"></div>
+      <div class="nav-divider"></div>
+      <div class="nav-brand-name">KPI Tracker</div>
+    </div>
+    <div class="nav-user">
+      <div class="nav-user-info">
+        <div class="nav-user-name" id="nav-name"></div>
+        <div class="nav-user-role" id="nav-role"></div>
+      </div>
+      <div class="nav-avatar" id="nav-avatar"></div>
+      <button class="btn btn-ghost btn-sm" onclick="doLogout()">ออกจากระบบ</button>
+    </div>
+  </nav>
+  <div class="content" id="main-content"></div>
+</div>
+
+<!-- MODAL: View KPI Details (Manager) -->
+<div class="modal-overlay" id="view-modal">
+  <div class="modal" style="max-width:900px">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modal-title">รายละเอียด KPI</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:3px" id="modal-sub"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('view-modal')">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- MODAL: Reject -->
+<div class="modal-overlay" id="reject-modal">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-header">
+      <div class="modal-title">ตีกลับ KPI</div>
+      <button class="modal-close" onclick="closeModal('reject-modal')">✕</button>
+    </div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:14px">กรุณาระบุเหตุผลที่ตีกลับ เพื่อให้พนักงานแก้ไขใหม่</p>
+    <div class="form-group">
+      <label class="form-label">เหตุผล</label>
+      <textarea id="reject-reason" class="form-input" placeholder="เช่น กรอกข้อมูลไม่ครบถ้วน, คะแนนตนเองไม่สมเหตุสมผล..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('reject-modal')">ยกเลิก</button>
+      <button class="btn btn-danger" onclick="confirmReject()">ยืนยันการตีกลับ</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: HR Setup Org KPI -->
+<div class="modal-overlay" id="hr-setup-modal">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-header">
+      <div class="modal-title">ตั้งค่า KPI องค์กร — แผนก</div>
+      <button class="modal-close" onclick="closeModal('hr-setup-modal')">✕</button>
+    </div>
+    <div id="hr-setup-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== DATA =====
+const ACCOUNTS = {
+  'hr@company.co.th':      { pass:'1234', name:'คุณสุดา วงศ์ดี', role:'hr', dept:'HR', initial:'ส' },
+  'manager@sales.co.th':   { pass:'1234', name:'คุณสมชาย มนัสวี', role:'manager', dept:'Sales', initial:'ส' },
+  'emp1@sales.co.th':      { pass:'1234', name:'คุณวิภาวดี รัตนโกมล', role:'employee', dept:'Sales', initial:'ว' },
+  'emp2@sales.co.th':      { pass:'1234', name:'คุณธนกร สุขสวัสดิ์', role:'employee', dept:'Sales', initial:'ธ' },
+};
+
+// 6 KPI ด้านองค์กร (กำหนดโดย HR)
+const ORG_CATEGORIES = [
+  { key:'finance',   label:'ด้านการเงิน',               color:'#1e3a5f' },
+  { key:'customer',  label:'ด้านลูกค้า',                color:'#1e3a5f' },
+  { key:'process',   label:'ด้านกระบวนการภายใน',        color:'#1e3a5f' },
+  { key:'people',    label:'ด้านบุคลากร',               color:'#1e3a5f' },
+  { key:'strategy',  label:'ด้านกลยุทธ์และนวัตกรรม',   color:'#1e3a5f' },
+  { key:'stake',     label:'ด้านผู้มีส่วนได้ส่วนเสีย',  color:'#1e3a5f' },
+];
+
+// org KPI items (rows per category) — set by HR
+let orgKpiTemplate = {
+  Sales: {
+    finance:  [
+      { id:'f1', orgKpi:'ยอดขายรวมต่อไตรมาส', weightTime: 20, weightTask: 3 },
+      { id:'f2', orgKpi:'อัตรากำไรขั้นต้น',     weightTime: 5,  weightTask: 3 },
+    ],
+    customer: [
+      { id:'c1', orgKpi:'จำนวนลูกค้าใหม่',       weightTime: 10, weightTask: 100 },
+      { id:'c2', orgKpi:'Customer Satisfaction', weightTime: 10, weightTask: 50  },
+    ],
+    process:  [
+      { id:'p1', orgKpi:'ความถูกต้องของเอกสาร',  weightTime: 10, weightTask: 100 },
+      { id:'p2', orgKpi:'ระยะเวลาปิดดีล',         weightTime: 10, weightTask: 10  },
+    ],
+    people:   [
+      { id:'pe1', orgKpi:'การอบรมและพัฒนาตนเอง', weightTime: 5, weightTask: 16 },
+      { id:'pe2', orgKpi:'การมาทำงานตรงเวลา',     weightTime: 10, weightTask: 2  },
+    ],
+    strategy: [
+      { id:'s1', orgKpi:'แผนขยายตลาดใหม่',       weightTime: 5, weightTask: 20 },
+      { id:'s2', orgKpi:'ข้อเสนอนวัตกรรมสินค้า', weightTime: 5, weightTask: 4  },
+    ],
+    stake:    [
+      { id:'st1', orgKpi:'ความพึงพอใจผู้ถือหุ้น', weightTime: 10, weightTask: 10 },
+      { id:'st2', orgKpi:'CSR Activity',           weightTime: 5,  weightTask: 12 },
+    ],
+  }
+};
+
+// KPI Records per employee per period
+let kpiRecords = {
+  'emp2@sales.co.th': {
+    email: 'emp2@sales.co.th',
+    dept: 'Sales',
+    period: 'KPI#1/2026',
+    status: 'submitted',
+    submittedAt: '2026-01-15',
+    items: {
+      f1:  { empKpi:'ยอดขาย 1.2M ในไตรมาส', measurement:'ยอดขาย (฿)', remark:'ทำได้ 1.25M', selfScore: 80 },
+      f2:  { empKpi:'รักษากำไร 30%',          measurement:'%กำไร',      remark:'ทำได้ 31%',  selfScore: 75 },
+      c1:  { empKpi:'เปิดลูกค้าใหม่ 12 ราย',  measurement:'จำนวนราย',   remark:'ทำได้ 12',   selfScore: 85 },
+      c2:  { empKpi:'ให้บริการลูกค้าดีเลิศ',  measurement:'คะแนน NPS',  remark:'NPS 72',     selfScore: 70 },
+      p1:  { empKpi:'เอกสารถูกต้อง 100%',      measurement:'%ถูกต้อง',   remark:'ผ่าน audit', selfScore: 90 },
+      p2:  { empKpi:'ปิดดีลใน 14 วัน',         measurement:'วัน',        remark:'เฉลี่ย 12วัน',selfScore: 88 },
+      pe1: { empKpi:'อบรม 16 ชม./ปี',          measurement:'ชั่วโมง',    remark:'16 ชม.',     selfScore: 80 },
+      pe2: { empKpi:'มาทำงานตรงเวลา 100%',     measurement:'%',          remark:'98%',        selfScore: 95 },
+      s1:  { empKpi:'นำเสนอแผนตลาด 2 แผน',     measurement:'จำนวนแผน',   remark:'ส่ง 2 แผน',  selfScore: 80 },
+      s2:  { empKpi:'เสนอ innovation 1 เรื่อง', measurement:'จำนวน',      remark:'เสนอแล้ว',   selfScore: 80 },
+      st1: { empKpi:'รายงานผล Q ตามกำหนด',      measurement:'ครั้ง',      remark:'ส่งครบ',     selfScore: 85 },
+      st2: { empKpi:'เข้าร่วม CSR 1 ครั้ง',    measurement:'ครั้ง',      remark:'เข้าร่วม',   selfScore: 90 },
+    },
+    managerItems: null,
+    rejectReason: null,
+    managerNote: null,
+  }
+};
+
+let currentUser = null;
+let pendingRejectEmail = null;
+let selectedPeriod = 'KPI#1/2026';
+
+// ===== AUTH =====
+function fillDemo(email, pass) {
+  document.getElementById('email-input').value = email;
+  document.getElementById('pass-input').value = pass;
+}
+function doLogin() {
+  const email = document.getElementById('email-input').value.trim().toLowerCase();
+  const pass  = document.getElementById('pass-input').value;
+  const err   = document.getElementById('login-error');
+  const account = ACCOUNTS[email];
+  if (!account || account.pass !== pass) { err.style.display='block'; return; }
+  err.style.display = 'none';
+  currentUser = { ...account, email };
+  showApp();
+}
+function doLogout() {
+  currentUser = null;
+  document.getElementById('main-app').style.display = 'none';
+  document.getElementById('login-page').style.display = 'flex';
+  document.getElementById('email-input').value = '';
+  document.getElementById('pass-input').value = '';
+}
+function showApp() {
+  document.getElementById('login-page').style.display = 'none';
+  const ma = document.getElementById('main-app');
+  ma.style.display = 'flex';
+  ma.style.flexDirection = 'column';
+  document.getElementById('nav-name').textContent = currentUser.name;
+  document.getElementById('nav-role').textContent = ({hr:'HR', manager:'ผู้บริหารแผนก', employee:'พนักงาน'})[currentUser.role] + ' · ' + currentUser.dept;
+  document.getElementById('nav-avatar').textContent = currentUser.initial;
+  if (currentUser.role === 'hr') renderHRView();
+  else if (currentUser.role === 'manager') renderManagerView();
+  else renderEmployeeView();
+}
+
+// ===== HELPERS =====
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+let toastTimer;
+function showToast(msg, type='success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+function getTemplate(dept) { return orgKpiTemplate[dept] || {}; }
+function calcAutoScore(selfScore, mgrScore) {
+  if (mgrScore == null) return selfScore;
+  return Math.round((selfScore * 0.4) + (mgrScore * 0.6));
+}
+function getRecordsForPeriod() {
+  return Object.values(kpiRecords).filter(r => r.period === selectedPeriod && r.dept === currentUser.dept);
+}
+function periodOptions(cur) {
+  return ['KPI#1/2026','KPI#2/2026','KPI#3/2026','KPI#4/2026'].map(p =>
+    `<option value="${p}" ${cur===p?'selected':''}>${p}</option>`).join('');
+}
+
+// ===== HR VIEW =====
+function renderHRView() {
+  const depts = Object.keys(orgKpiTemplate);
+  let deptCards = depts.map(dept => {
+    const tmpl = orgKpiTemplate[dept];
+    const total = Object.values(tmpl).reduce((a,b)=>a+b.length,0);
+    const totalWeight = ORG_CATEGORIES.reduce((sum, cat) => {
+      const items = tmpl[cat.key] || [];
+      return sum + items.reduce((s,i)=>s+Number(i.weightTime||0),0);
+    }, 0);
+    return `<div class="stat-card" style="cursor:pointer" onclick="openHRSetup('${dept}')">
+      <div class="stat-label">${dept}</div>
+      <div class="stat-value accent">${total}</div>
+      <div style="font-size:11px;color:var(--text2);margin-top:4px">KPI รายการ · Weight รวม ${totalWeight}%</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="animate-in">
+      <div class="page-header">
+        <div class="page-header-row">
+          <div>
+            <div class="page-title">จัดการ KPI องค์กร</div>
+            <div class="page-sub">HR กำหนด KPI แผนก 6 ด้าน ให้ผู้บริหารและพนักงานกรอกต่อ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps-banner">
+        <div class="steps-title">// ขั้นตอนการทำงาน KPI</div>
+        <div class="steps-list">
+          <div class="step-item"><span class="step-num">0.</span><span class="step-active">HR ใส่ข้อมูลองค์กร — กำหนด KPI แผนก 6 รายการ (ขั้นตอนนี้)</span></div>
+          <div class="step-item"><span class="step-num">1.</span><span>ผู้บริหารแผนก กำหนด KPI ตำแหน่งงาน/พนักงาน 6-12 รายการ</span></div>
+          <div class="step-item"><span class="step-num">2.</span><span>พนักงานนำข้อมูล ขั้นตอน 2 ไปปรึกษาหัวหน้างาน เพื่อรับความเห็นชอบ</span></div>
+          <div class="step-item"><span class="step-num">3.</span><span>พนักงานประเมินผลการปฏิบัติงานตนเอง มกราคม – มีนาคม 2569</span></div>
+          <div class="step-item"><span class="step-num">4.</span><span>พนักงานส่งข้อมูลทั้งหมดให้หัวหน้างาน เพื่อหัวหน้างานประเมิน</span></div>
+          <div class="step-item"><span class="step-num">5.</span><span>หัวหน้างานประเมินแล้ว สรุปผลคุย/ชี้แจงให้พนักงานรับทราบ</span></div>
+          <div class="step-item"><span class="step-num">6.</span><span>หัวหน้างานประเมินแล้ว Submit form</span></div>
+        </div>
+      </div>
+
+      <div class="page-title" style="font-size:15px;margin-bottom:12px">KPI แผนกที่ตั้งค่าแล้ว — คลิกเพื่อแก้ไข</div>
+      <div class="stats-row">${deptCards}</div>
+    </div>`;
+}
+
+function openHRSetup(dept) {
+  const tmpl = orgKpiTemplate[dept] || {};
+  let html = `<div style="margin-bottom:16px;font-size:13px;color:var(--text2)">กำหนด KPI องค์กร 6 ด้าน สำหรับแผนก <strong>${dept}</strong></div>`;
+  ORG_CATEGORIES.forEach(cat => {
+    const items = tmpl[cat.key] || [];
+    html += `
+      <div style="margin-bottom:16px">
+        <div class="section-header">
+          <div class="section-header-line"></div>
+          <div class="section-header-label">${cat.label}</div>
+          <div class="section-header-line"></div>
+        </div>
+        ${items.map((it, idx) => `
+          <div style="display:grid;grid-template-columns:1fr 60px 60px;gap:6px;margin-bottom:6px;align-items:center">
+            <input class="form-input" style="font-size:12px;padding:6px 8px" value="${it.orgKpi}"
+              onchange="updateOrgItem('${dept}','${cat.key}',${idx},'orgKpi',this.value)">
+            <input type="number" class="form-input" style="font-size:12px;padding:6px 8px;text-align:center" value="${it.weightTime}" min="0" max="100"
+              onchange="updateOrgItem('${dept}','${cat.key}',${idx},'weightTime',+this.value)">
+            <input type="number" class="form-input" style="font-size:12px;padding:6px 8px;text-align:center" value="${it.weightTask}" min="0"
+              onchange="updateOrgItem('${dept}','${cat.key}',${idx},'weightTask',+this.value)">
+          </div>`).join('')}
+        <button class="btn btn-ghost btn-sm" style="margin-top:4px" onclick="addOrgItem('${dept}','${cat.key}')">+ เพิ่มรายการ</button>
+      </div>`;
+  });
+  html += `<div style="font-size:11px;color:var(--text3);margin-top:8px">คอลัมน์: KPI องค์กร | Weight เวลา% | Weight งาน</div>`;
+  document.getElementById('hr-setup-body').innerHTML = html;
+  document.querySelector('#hr-setup-modal .modal-title').textContent = `KPI องค์กร — แผนก ${dept}`;
+  openModal('hr-setup-modal');
+}
+
+function updateOrgItem(dept, cat, idx, field, val) {
+  if (!orgKpiTemplate[dept]) orgKpiTemplate[dept] = {};
+  if (!orgKpiTemplate[dept][cat]) orgKpiTemplate[dept][cat] = [];
+  orgKpiTemplate[dept][cat][idx][field] = val;
+}
+function addOrgItem(dept, cat) {
+  if (!orgKpiTemplate[dept]) orgKpiTemplate[dept] = {};
+  if (!orgKpiTemplate[dept][cat]) orgKpiTemplate[dept][cat] = [];
+  const id = cat + '_' + Date.now();
+  orgKpiTemplate[dept][cat].push({ id, orgKpi:'', weightTime:5, weightTask:10 });
+  openHRSetup(dept);
+}
+
+// ===== MANAGER VIEW =====
+function renderManagerView() {
+  const records = getRecordsForPeriod();
+  const total     = records.length;
+  const submitted = records.filter(r=>r.status==='submitted').length;
+  const approved  = records.filter(r=>r.status==='approved').length;
+  const rejected  = records.filter(r=>r.status==='rejected').length;
+  let rows = '';
+  if (!records.length) {
+    rows = `<tr><td colspan="6"><div class="empty"><div class="empty-line"></div>ยังไม่มีการส่ง KPI ในช่วงเวลานี้</div></td></tr>`;
+  } else {
+    records.forEach(r => {
+      const acc = ACCOUNTS[r.email];
+      const name = acc ? acc.name : r.email;
+      const selfAvg = calcAvgSelf(r);
+      const mgrAvg  = r.managerItems ? calcAvgMgr(r) : null;
+      const autoAvg = r.managerItems ? calcAutoAvg(r) : null;
+      const statusBadge = {submitted:'<span class="badge badge-pending">รออนุมัติ</span>',approved:'<span class="badge badge-approved">อนุมัติแล้ว</span>',rejected:'<span class="badge badge-rejected">ตีกลับ</span>'}[r.status]||'';
+      rows += `<tr>
+        <td><div style="font-weight:500">${name}</div><div style="font-size:11px;color:var(--text2)">${r.email}</div></td>
+        <td style="font-family:'IBM Plex Mono',monospace;font-size:12px">
+          <span style="color:var(--accent-blue)">Self ${selfAvg}%</span>
+          ${mgrAvg!=null ? `<br><span style="color:var(--green)">Mgr ${mgrAvg}%</span>` : ''}
+          ${autoAvg!=null ? `<br><span style="color:var(--accent)">AVG ${autoAvg}%</span>` : ''}
+        </td>
+        <td>${statusBadge}</td>
+        <td>${r.submittedAt||'-'}</td>
+        <td><div class="action-group">
+          <button class="btn btn-ghost btn-sm" onclick="openViewModal('${r.email}')">ดูรายละเอียด</button>
+          ${r.status==='submitted'?`
+            <button class="btn btn-success btn-sm" onclick="openViewModal('${r.email}')">ประเมิน</button>
+            <button class="btn btn-danger btn-sm" onclick="openRejectModal('${r.email}')">ตีกลับ</button>`:''}
+        </div></td>
+      </tr>`;
+    });
+  }
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="animate-in">
+      <div class="page-header">
+        <div class="page-header-row">
+          <div><div class="page-title">KPI พนักงาน — แผนก ${currentUser.dept}</div><div class="page-sub">ตรวจสอบและอนุมัติ KPI ที่พนักงานส่ง</div></div>
+          <select class="period-select" onchange="selectedPeriod=this.value;renderManagerView()">${periodOptions(selectedPeriod)}</select>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-label">ทั้งหมด</div><div class="stat-value accent">${total}</div></div>
+        <div class="stat-card"><div class="stat-label">รออนุมัติ</div><div class="stat-value yellow">${submitted}</div></div>
+        <div class="stat-card"><div class="stat-label">อนุมัติแล้ว</div><div class="stat-value green">${approved}</div></div>
+        <div class="stat-card"><div class="stat-label">ตีกลับ</div><div class="stat-value red">${rejected}</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">รายการ KPI พนักงาน</div><span style="font-size:12px;color:var(--text2);font-family:'IBM Plex Mono',monospace">${selectedPeriod}</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>พนักงาน</th><th>คะแนนเฉลี่ย</th><th>สถานะ</th><th>วันที่ส่ง</th><th>จัดการ</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>`;
+}
+
+function calcAvgSelf(r) {
+  const items = Object.values(r.items);
+  if (!items.length) return 0;
+  return Math.round(items.reduce((s,i)=>s+(i.selfScore||0),0)/items.length);
+}
+function calcAvgMgr(r) {
+  if (!r.managerItems) return null;
+  const vals = Object.values(r.managerItems);
+  if (!vals.length) return null;
+  return Math.round(vals.reduce((s,i)=>s+(i.mgrScore||0),0)/vals.length);
+}
+function calcAutoAvg(r) {
+  if (!r.managerItems) return null;
+  const keys = Object.keys(r.items);
+  let sum = 0;
+  keys.forEach(k => {
+    const s = r.items[k]?.selfScore||0;
+    const m = r.managerItems?.[k]?.mgrScore||0;
+    sum += calcAutoScore(s, m);
+  });
+  return Math.round(sum / keys.length);
+}
+
+function openViewModal(email) {
+  const r = kpiRecords[email];
+  const acc = ACCOUNTS[email];
+  if (!r || !acc) return;
+  const tmpl = getTemplate(r.dept);
+  const isManager = currentUser.role === 'manager';
+  const canEval   = isManager && r.status === 'submitted';
+  const statusMap = { submitted:'รออนุมัติ', approved:'อนุมัติแล้ว', rejected:'ตีกลับ' };
+  const badgeCls  = { submitted:'pending', approved:'approved', rejected:'rejected' };
+
+  // Build KPI table rows
+  let tableRows = '';
+  let totalWeightTime = 0, totalWeightTask = 0;
+  ORG_CATEGORIES.forEach(cat => {
+    const catItems = tmpl[cat.key] || [];
+    if (!catItems.length) return;
+    tableRows += `<tr><td colspan="10" style="background:#1a1a2e;color:#fff;font-weight:600;font-size:12px;padding:8px 12px">${cat.label}</td></tr>`;
+    catItems.forEach((orgItem, idx) => {
+      const empItem = r.items[orgItem.id] || {};
+      const mgrItem = r.managerItems?.[orgItem.id] || {};
+      const sv = empItem.selfScore || 0;
+      const mv = mgrItem.mgrScore != null ? mgrItem.mgrScore : (canEval ? 50 : null);
+      const av = mv != null ? calcAutoScore(sv, mv) : null;
+      totalWeightTime += Number(orgItem.weightTime||0);
+      totalWeightTask += Number(orgItem.weightTask||0);
+      tableRows += `<tr>
+        <td class="row-num">${idx+1}</td>
+        <td style="color:var(--text2);font-size:12px">${orgItem.orgKpi}</td>
+        <td style="font-size:12px">${empItem.empKpi||'-'}</td>
+        <td style="font-size:12px">${empItem.measurement||'-'}</td>
+        <td style="font-size:12px">${empItem.remark||'-'}</td>
+        <td style="text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px">${orgItem.weightTime}%</td>
+        <td style="text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px">${orgItem.weightTask}%</td>
+        <td style="text-align:center"><span class="score-self" style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600">${sv}%</span></td>
+        <td style="text-align:center">
+          ${canEval
+            ? `<input type="number" min="0" max="100" value="${mv!=null?mv:50}" class="form-input num-input" id="mscore-${orgItem.id}" style="width:64px">`
+            : `<span class="score-mgr" style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600">${mv!=null?mv+'%':'-'}</span>`}
+        </td>
+        <td class="auto-cell">${av!=null?av+'%':'-'}</td>
+      </tr>`;
+    });
+  });
+
+  document.getElementById('modal-title').textContent = `KPI — ${acc.name}`;
+  document.getElementById('modal-sub').textContent = `${r.period} · ส่งเมื่อ ${r.submittedAt}`;
+  document.getElementById('modal-body').innerHTML = `
+    <div style="margin-bottom:12px"><span class="badge badge-${badgeCls[r.status]}">${statusMap[r.status]}</span></div>
+    ${r.rejectReason ? `<div class="reject-note"><div class="reject-note-label">เหตุผลที่ตีกลับ</div><div class="reject-note-text">${r.rejectReason}</div></div>` : ''}
+    <div class="table-wrap" style="margin-bottom:16px">
+      <table class="kpi-form-table">
+        <thead>
+          <tr style="background:#0f172a;color:#fff">
+            <th>#</th>
+            <th>KPI แผนก (องค์กร)</th>
+            <th>KPI ตำแหน่งงาน/พนักงาน</th>
+            <th>Measurement / ตัวชี้วัด</th>
+            <th>Remark</th>
+            <th>Weight เวลา</th>
+            <th>Weight งาน</th>
+            <th>Self</th>
+            <th>Superior</th>
+            <th>AVG</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${tableRows}
+          <tr class="total-row">
+            <td colspan="5" style="text-align:right">Total</td>
+            <td style="text-align:center">${totalWeightTime}%</td>
+            <td style="text-align:center">${totalWeightTask}%</td>
+            <td colspan="3"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    ${canEval ? `
+      <div class="form-group">
+        <label class="form-label">ความคิดเห็นจากหัวหน้างาน (ไม่บังคับ)</label>
+        <textarea id="m-note" class="form-input" placeholder="ข้อเสนอแนะ, จุดที่ควรพัฒนา, หรือคำชมเชย...">${r.managerNote||''}</textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('view-modal')">ปิด</button>
+        <button class="btn btn-danger btn-sm" onclick="closeModal('view-modal');openRejectModal('${email}')">ตีกลับ</button>
+        <button class="btn btn-success" onclick="approveKPI('${email}')">บันทึกคะแนน & อนุมัติ</button>
+      </div>` : `
+      <div style="text-align:right;margin-top:16px">
+        <button class="btn btn-ghost" onclick="closeModal('view-modal')">ปิด</button>
+      </div>`}`;
+  openModal('view-modal');
+}
+
+function approveKPI(email) {
+  const r = kpiRecords[email];
+  if (!r) return;
+  const tmpl = getTemplate(r.dept);
+  const mgrItems = {};
+  let ok = true;
+  ORG_CATEGORIES.forEach(cat => {
+    (tmpl[cat.key]||[]).forEach(orgItem => {
+      const el = document.getElementById('mscore-' + orgItem.id);
+      if (el) mgrItems[orgItem.id] = { mgrScore: parseInt(el.value) || 0 };
+      else ok = false;
+    });
+  });
+  r.status = 'approved';
+  r.managerItems = mgrItems;
+  r.managerNote = document.getElementById('m-note')?.value || '';
+  showToast('อนุมัติ KPI เรียบร้อยแล้ว', 'success');
+  closeModal('view-modal');
+  renderManagerView();
+}
+
+function openRejectModal(email) {
+  pendingRejectEmail = email;
+  document.getElementById('reject-reason').value = '';
+  openModal('reject-modal');
+}
+function confirmReject() {
+  const reason = document.getElementById('reject-reason').value.trim();
+  if (!reason) { showToast('กรุณาระบุเหตุผลการตีกลับ','error'); return; }
+  if (!kpiRecords[pendingRejectEmail]) return;
+  kpiRecords[pendingRejectEmail].status = 'rejected';
+  kpiRecords[pendingRejectEmail].rejectReason = reason;
+  closeModal('reject-modal');
+  closeModal('view-modal');
+  showToast('ตีกลับ KPI เรียบร้อยแล้ว', 'success');
+  if (currentUser.role === 'manager') renderManagerView();
+}
+
+// ===== EMPLOYEE VIEW =====
+function renderEmployeeView() {
+  const rec = kpiRecords[currentUser.email];
+  const hasCurrent = rec && rec.period === selectedPeriod;
+
+  let html = `<div class="animate-in">
+    <div class="page-header">
+      <div class="page-header-row">
+        <div><div class="page-title">KPI ของฉัน</div><div class="page-sub">${currentUser.name} · แผนก ${currentUser.dept}</div></div>
+        <select class="period-select" onchange="selectedPeriod=this.value;renderEmployeeView()">${periodOptions(selectedPeriod)}</select>
+      </div>
+    </div>`;
+
+  if (hasCurrent) {
+    const r = rec;
+    if (r.status === 'submitted') {
+      html += `<div class="status-banner submitted"><div class="status-icon"></div><div>
+        <div class="status-title">รอการอนุมัติ</div>
+        <div class="status-desc">KPI ของคุณถูกส่งไปยังหัวหน้างานเรียบร้อยแล้ว กรุณารอการพิจารณา</div>
+      </div></div>`;
+    } else if (r.status === 'approved') {
+      html += `<div class="status-banner approved"><div class="status-icon"></div><div>
+        <div class="status-title">อนุมัติแล้ว</div>
+        <div class="status-desc">หัวหน้างานอนุมัติ KPI ของคุณแล้ว ขอบคุณสำหรับการทำงานที่ดี</div>
+      </div></div>`;
+    } else if (r.status === 'rejected') {
+      html += `<div class="status-banner rejected"><div class="status-icon"></div><div>
+        <div class="status-title">ตีกลับ — กรุณาแก้ไขและส่งใหม่</div>
+        <div class="status-desc">หัวหน้างานตีกลับ KPI ของคุณ กรุณาตรวจสอบเหตุผลด้านล่างและส่งใหม่</div>
+      </div></div>
+      <div class="reject-note"><div class="reject-note-label">เหตุผลที่ตีกลับ</div>
+      <div class="reject-note-text">${r.rejectReason||'(ไม่ได้ระบุ)'}</div></div>`;
+    }
+    html += renderKPIReadonly(r);
+    if (r.status === 'rejected') {
+      html += `<div style="margin-top:16px"><button class="btn btn-primary" style="width:auto;padding:10px 28px" onclick="resetAndEdit()">กรอก KPI ใหม่</button></div>`;
+    }
+  } else {
+    html += renderKPIForm();
+  }
+  html += '</div>';
+  document.getElementById('main-content').innerHTML = html;
+}
+
+function resetAndEdit() { delete kpiRecords[currentUser.email]; renderEmployeeView(); }
+
+function renderKPIReadonly(r) {
+  const tmpl = getTemplate(r.dept || currentUser.dept);
+  let tableRows = '';
+  let totalWt = 0, totalWk = 0;
+  ORG_CATEGORIES.forEach(cat => {
+    const catItems = tmpl[cat.key] || [];
+    if (!catItems.length) return;
+    tableRows += `<tr><td colspan="10" style="background:#1a1a2e;color:#fff;font-weight:600;font-size:12px;padding:8px 12px">${cat.label}</td></tr>`;
+    catItems.forEach((orgItem, idx) => {
+      const empItem = r.items[orgItem.id] || {};
+      const mgrItem = r.managerItems?.[orgItem.id];
+      const sv = empItem.selfScore || 0;
+      const mv = mgrItem?.mgrScore != null ? mgrItem.mgrScore : null;
+      const av = mv != null ? calcAutoScore(sv, mv) : null;
+      totalWt += Number(orgItem.weightTime||0);
+      totalWk += Number(orgItem.weightTask||0);
+      tableRows += `<tr>
+        <td class="row-num">${idx+1}</td>
+        <td style="color:var(--text2);font-size:12px">${orgItem.orgKpi}</td>
+        <td style="font-size:12px">${empItem.empKpi||'-'}</td>
+        <td style="font-size:12px">${empItem.measurement||'-'}</td>
+        <td style="font-size:12px">${empItem.remark||'-'}</td>
+        <td style="text-align:center;font-size:12px">${orgItem.weightTime}%</td>
+        <td style="text-align:center;font-size:12px">${orgItem.weightTask}%</td>
+        <td style="text-align:center"><span class="score-self" style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600">${sv}%</span></td>
+        <td style="text-align:center"><span class="score-mgr" style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600">${mv!=null?mv+'%':'-'}</span></td>
+        <td class="auto-cell">${av!=null?av+'%':'-'}</td>
+      </tr>`;
+    });
+  });
+  return `<div class="card">
+    <div class="card-header">
+      <div class="card-title">KPI ที่ส่ง — ${r.period}</div>
+      <span class="badge badge-${r.status==='submitted'?'pending':r.status==='approved'?'approved':'rejected'}">${{submitted:'รออนุมัติ',approved:'อนุมัติแล้ว',rejected:'ตีกลับ'}[r.status]}</span>
+    </div>
+    <div class="table-wrap">
+      <table class="kpi-form-table">
+        <thead><tr style="background:#0f172a;color:#fff">
+          <th>#</th><th>KPI แผนก (องค์กร)</th><th>KPI ตำแหน่งงาน/พนักงาน</th>
+          <th>Measurement</th><th>Remark</th><th>Weight เวลา</th><th>Weight งาน</th>
+          <th>Self</th><th>Superior</th><th>Auto AVG</th>
+        </tr></thead>
+        <tbody>
+          ${tableRows}
+          <tr class="total-row">
+            <td colspan="5" style="text-align:right">Total</td>
+            <td style="text-align:center">${totalWt}%</td>
+            <td style="text-align:center">${totalWk}%</td>
+            <td colspan="3"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    ${r.managerNote ? `<div style="padding:16px 20px;border-top:1px solid var(--border);background:#f0fdf4">
+      <div style="font-size:11px;color:var(--green);font-weight:600;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em">ความคิดเห็นจากหัวหน้างาน</div>
+      <div style="font-size:13px">${r.managerNote}</div>
+    </div>` : ''}
+  </div>`;
+}
+
+function renderKPIForm() {
+  const dept = currentUser.dept;
+  const tmpl = getTemplate(dept);
+  let formRows = '';
+  let totalWt = 0, totalWk = 0;
+  ORG_CATEGORIES.forEach(cat => {
+    const catItems = tmpl[cat.key] || [];
+    if (!catItems.length) return;
+    formRows += `<tr><td colspan="9" style="background:#1a1a2e;color:#fff;font-weight:600;font-size:12px;padding:8px 12px">${cat.label}</td></tr>`;
+    catItems.forEach((orgItem, idx) => {
+      totalWt += Number(orgItem.weightTime||0);
+      totalWk += Number(orgItem.weightTask||0);
+      formRows += `<tr>
+        <td class="row-num">${idx+1}</td>
+        <td style="color:var(--text2);font-size:12px;min-width:130px">${orgItem.orgKpi}</td>
+        <td><input class="kpi-input" id="empkpi-${orgItem.id}" placeholder="KPI ของฉันสำหรับด้านนี้"></td>
+        <td><input class="kpi-input" id="meas-${orgItem.id}" placeholder="ตัวชี้วัด"></td>
+        <td><input class="kpi-input" id="rem-${orgItem.id}" placeholder="หมายเหตุ/ผลลัพธ์"></td>
+        <td style="text-align:center;font-size:12px">${orgItem.weightTime}%</td>
+        <td style="text-align:center;font-size:12px">${orgItem.weightTask}%</td>
+        <td style="text-align:center">
+          <input type="number" min="0" max="100" value="50" class="form-input num-input" id="self-${orgItem.id}">
+        </td>
+        <td class="auto-cell" id="auto-${orgItem.id}">-</td>
+      </tr>`;
+    });
+  });
+
+  return `<div class="card">
+    <div class="card-header">
+      <div class="card-title">กรอก KPI — ${dept} · ${selectedPeriod}</div>
+      <div style="font-size:12px;color:var(--text2)">โดยพนักงาน + ปรึกษา/ได้รับความเห็นชอบจากหัวหน้างาน</div>
+    </div>
+    <div class="table-wrap">
+      <table class="kpi-form-table">
+        <thead><tr style="background:#0f172a;color:#fff">
+          <th>#</th>
+          <th>KPI แผนก (องค์กร)</th>
+          <th>KPI ตำแหน่งงาน/พนักงาน</th>
+          <th>Measurement / ตัวชี้วัด</th>
+          <th>Remark</th>
+          <th>Weight เวลา</th>
+          <th>Weight งาน</th>
+          <th style="color:#93c5fd">Self (ตนเอง)</th>
+          <th style="color:#6ee7b7">Auto AVG</th>
+        </tr></thead>
+        <tbody>
+          ${formRows}
+          <tr class="total-row">
+            <td colspan="5" style="text-align:right">Total</td>
+            <td style="text-align:center">${totalWt}%</td>
+            <td style="text-align:center">${totalWk}%</td>
+            <td colspan="2"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="padding:16px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px">
+      <button class="btn btn-ghost" onclick="saveDraft()">บันทึกร่าง</button>
+      <button class="btn btn-primary" style="width:auto" onclick="submitKPI()">ส่ง KPI ให้หัวหน้างาน</button>
+    </div>
+  </div>`;
+}
+
+function collectFormItems() {
+  const dept = currentUser.dept;
+  const tmpl = getTemplate(dept);
+  const items = {};
+  ORG_CATEGORIES.forEach(cat => {
+    (tmpl[cat.key]||[]).forEach(orgItem => {
+      items[orgItem.id] = {
+        empKpi: document.getElementById('empkpi-'+orgItem.id)?.value || '',
+        measurement: document.getElementById('meas-'+orgItem.id)?.value || '',
+        remark: document.getElementById('rem-'+orgItem.id)?.value || '',
+        selfScore: parseInt(document.getElementById('self-'+orgItem.id)?.value||50),
+      };
+    });
+  });
+  return items;
+}
+
+function saveDraft() {
+  kpiRecords[currentUser.email] = {
+    email: currentUser.email, dept: currentUser.dept,
+    period: selectedPeriod, status: 'draft',
+    submittedAt: null, items: collectFormItems(),
+    managerItems: null, rejectReason: null, managerNote: null,
+  };
+  showToast('บันทึกร่างเรียบร้อย', 'success');
+}
+
+function submitKPI() {
+  const items = collectFormItems();
+  const hasEmpty = Object.values(items).some(i => !i.empKpi.trim());
+  if (hasEmpty) { showToast('กรุณากรอก KPI ตำแหน่งงานให้ครบทุกรายการ','error'); return; }
+  kpiRecords[currentUser.email] = {
+    email: currentUser.email, dept: currentUser.dept,
+    period: selectedPeriod, status: 'submitted',
+    submittedAt: new Date().toISOString().slice(0,10),
+    items, managerItems: null, rejectReason: null, managerNote: null,
+  };
+  showToast('ส่ง KPI เรียบร้อยแล้ว รอหัวหน้าตรวจสอบ', 'success');
+  renderEmployeeView();
+}
+
+// ===== INIT =====
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) el.classList.remove('open'); });
+});
+document.getElementById('pass-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+</script>
+</body>
+</html>
